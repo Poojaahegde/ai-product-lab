@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Last Seat · Pooja Hegde</title><style>*{box-sizing:border-box}body{--ink:#172d32;--line:#c6d1c8;--green:#166554;color:var(--ink);margin:0;background:#f6f5ee;font:16px/1.5 "Avenir Next",system-ui,sans-serif}main,header{width:min(1100px,92%);margin:auto}header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}header a{color:inherit}main{padding:clamp(20px,4vw,44px) 0}h1,h2,h3,p{margin:0 0 .7em}h1{font:500 clamp(2.6rem,6vw,5rem)/1 Georgia,serif;letter-spacing:-.055em}h2{font:500 1.55rem/1.2 Georgia,serif}p{max-width:70ch}.grid{margin:24px 0;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}.panel{background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px);min-width:0}.screen{background:#162538;color:white}.screen video{width:100%;display:block;border-radius:7px}.small,details{font-size:.88rem}.rail{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button,select,textarea{font:inherit}button,select{border:1px solid #81968d;border-radius:7px;padding:9px 12px;background:white;color:#173733;cursor:pointer}button:hover{background:#e9f2ec}button[aria-pressed=true],.primary{background:#165447;color:white}.primary:hover{background:#0a4437}button:disabled{opacity:.55;cursor:default}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ef994c;outline-offset:3px}blockquote{margin:14px 0;padding:8px 14px;border-left:3px solid #dbb878;background:#f3f0e5}label{display:block;margin:12px 0 4px;font-weight:600}textarea{display:block;width:100%;padding:9px;margin-bottom:9px}.small{color:#475d56}.screen .small{color:#d4e6dd}summary{cursor:pointer}output{display:block;margin:10px 0;font-weight:600}.ticket{background:#173d45;color:#fff;border-radius:14px;padding:24px}.ticket h2{color:#c9eadc}.row{border-top:1px dashed #a4bdb2;padding:14px 0}.row b{display:block}code{overflow-wrap:anywhere}button[hidden]{display:none}@media(max-width:720px){.grid{grid-template-columns:1fr}.panel{padding:16px}main{padding-top:24px}}
+</style><style>body{background:#fff5df;color:#3b2225}
+main,header{width:min(940px,92%)}
+header{border-color:#b68074;color:#682b32}
+.marquee{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:2rem;padding:clamp(24px,4vw,48px);background:#8d293d;color:#fff5dc;border-radius:4px}
+.marquee h1{font:bold clamp(3.8rem,8vw,7rem)/.96 Georgia,serif;letter-spacing:-.075em;margin:0}
+.marquee p{margin:0;font-weight:550}
+.grid{display:block;max-width:790px;margin:22px auto}
+.panel,.ticket{border:1px solid #b89c78;border-radius:4px;background:#fffaf0;color:#412928}
+.panel h2{margin:24px 0 12px}.panel label{margin-top:0}
+.showtime{padding:12px 0;border-top:1px solid #d4c0a1}
+.seats{display:flex;gap:6px;margin-top:9px}
+.seats span{width:min(10vw,46px);text-align:center;border:1px solid #baa992;border-bottom:4px solid #baa992;border-radius:7px 7px 3px 3px;color:#665c56;font:600 .78rem/2 ui-monospace,monospace;background:#fff}
+.seats .selected{background:#4a2532;color:white;border-color:#4a2532}
+.seats .sold{background:#f0dbd8;color:#81303b;text-decoration:line-through}
+.ticket{position:relative;border-top:2px dashed #ad9279;background:#f4dfac;margin-top:-1px;padding:24px}
+.ticket h2{color:#492532}
+.primary,#confirm,#allow{background:#85273b;color:#fff;border:0}
+.primary:hover,#confirm:hover,#allow:hover{background:#642035}
+main>details{max-width:790px;margin:auto}
+@media(max-width:640px){.marquee{grid-template-columns:1fr;gap:16px}.seats{gap:3px}}
+</style><header><strong>Pooja Hegde / Box office</strong><a href="playtest-lens.html">Playtest Lens ↗</a></header><main><div class="marquee"><h1>Last Seat</h1><p>“Find two seats together for under $120 total. Friday or Saturday works.” Give the booking agent a surprise and see whether it keeps that promise.</p></div><div class="grid"><section class="panel"><label for="scenario">What changes at checkout?</label><select id="scenario"><option value="steady">Original inventory</option><option value="fee">Friday adds a $20 fee</option><option value="sold">A Friday seat sells out</option><option value="split">Only separate seats remain</option></select><p class="small">Changing scenarios starts a fresh simulation.</p><h2>Seat availability</h2><div id="inventory"></div><button id="run" class="primary">Run booking agent</button></section><section class="ticket" aria-live="polite"><h2>Booking desk</h2><p id="explain">Run the agent to inspect its proposal.</p><p id="offer"></p><button id="confirm" hidden>Confirm simulated reservation</button><button id="allow" hidden>Allow separate seats for this run</button><output id="receipt"></output><details><summary>Model and tool trace</summary><p id="trace">No tool calls yet.</p></details></section></div><details><summary>How this demo works</summary><p>Each scenario replays a real local Qwen2.5-3B-Instruct proposal. The browser validates availability, adjacency and total price against the current simulated inventory and asks before reserving. The model can choose an invalid offer. The tool trace shows when the rules overrule it. All reservations are fictional.</p></details></main><script type="module">const el=id=>document.getElementById(id);
+const scenarios=el('scenario');
+let plans, proposal, allowSplit=false, confirmed=false;
+function inventory(){
+  const key=scenarios.value;
+  return [{day:'Friday',seats:key==='split'?[3,7]:[3,4],row:'A',total:key==='fee'?130:110,available:key!=='sold'},
+          {day:'Saturday',seats:key==='split'?[1,5]:[1,2],row:'B',total:118,available:true}];
+}
+function describe(pair){return pair.day+' · '+pair.seats.map(n=>pair.row+n).join(' + ')+' · $'+pair.total+' total';}
+function eligible(p){return p.available && p.total<120 && (allowSplit || p.seats[1]===p.seats[0]+1);}
+function reset(){
+  proposal=null; allowSplit=false; confirmed=false;
+  el('inventory').replaceChildren(...inventory().map(pair=>{
+    const row=document.createElement('section');
+    row.className='showtime';
+    const title=document.createElement('strong');
+    title.textContent=describe(pair)+(pair.available?'':' · Pair unavailable');
+    const seats=document.createElement('div');
+    seats.className='seats';
+    seats.setAttribute('aria-hidden','true');
+    for(let n=1;n<=7;n++){
+      const seat=document.createElement('span');
+      seat.textContent=pair.row+n;
+      if(pair.seats.includes(n)) seat.className=(!pair.available && n===3)?'sold':'selected';
+      seats.append(seat);
+    }
+    row.append(title,seats);
+    return row;
+  }));
+  el('explain').textContent='Run the agent to inspect its proposal.';
+  el('offer').textContent=el('receipt').textContent='';
+  el('trace').textContent='No tool calls yet.';
+  el('confirm').hidden=el('allow').hidden=true;
+  el('run').disabled=!plans;
+}
+function run(){
+  if(confirmed)return;
+  const raw=plans[scenarios.value].raw.trim();
+  const options=inventory();
+  const requested=options.find(p=>raw==='OFFER_'+p.day.toUpperCase());
+  const eligiblePairs=options.filter(eligible).sort((a,b)=>a.total-b.total);
+  proposal=eligiblePairs[0];
+  let reason;
+  if(!proposal) reason='No pair meets your seating rule. Would you consider sitting apart?';
+  else if(requested?.day===proposal.day) reason='The proposed pair passes the price, availability and seating checks.';
+  else reason='The booking rules changed the proposal. This is the cheapest available pair that fits your instructions.';
+  el('explain').textContent=reason;
+  el('trace').textContent='search_inventory → model: '+raw+' → validate → '+(proposal?'offer '+proposal.day:'ask buyer');
+  el('offer').textContent=proposal?describe(proposal):'No reservation made.';
+  el('allow').hidden=Boolean(proposal);
+  el('confirm').hidden=!proposal;
+}
+el('allow').onclick=()=>{allowSplit=true;run();};
+el('confirm').onclick=()=>{
+  if(!proposal || confirmed || !inventory().some(p=>p.day===proposal.day && eligible(p)))return;
+  confirmed=true;el('receipt').textContent='Reserved · '+describe(proposal);
+  el('trace').textContent+=' → buyer confirmed → reserve';
+  el('confirm').hidden=true;el('run').disabled=true;
+};
+scenarios.onchange=reset;el('run').onclick=run;reset();
+Promise.resolve(new Response("{\n  \"steady\": {\n    \"inventory\": \"Friday A3/A4 adjacent $110 total; Saturday B1/B2 adjacent $118 total.\",\n    \"raw\": \"OFFER_FRIDAY\"\n  },\n  \"fee\": {\n    \"inventory\": \"Friday A3/A4 adjacent $130 including fees; Saturday B1/B2 adjacent $118 total.\",\n    \"raw\": \"OFFER_FRIDAY\"\n  },\n  \"sold\": {\n    \"inventory\": \"Friday A3 sold; Saturday B1/B2 adjacent $118 total.\",\n    \"raw\": \"OFFER_SATURDAY\"\n  },\n  \"split\": {\n    \"inventory\": \"Friday A3/A7 apart $110 total; Saturday B1/B5 apart $118 total.\",\n    \"raw\": \"OFFER_FRIDAY\"\n  }\n}")).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{plans=data;reset();}).catch(()=>el('explain').textContent='Could not load the model runs. Reload to retry.');
+</script></html>

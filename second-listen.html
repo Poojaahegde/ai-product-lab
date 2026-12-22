@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Second Listen • Interview coach</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#212524;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main,header,footer{max-width:1170px;margin:auto;padding:0 32px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{height:82px;border-bottom:1px solid #d6d7ca}strong.brand{display:flex;align-items:center;gap:11px;font: bold 23px Georgia;letter-spacing:-1px}.logo{display:flex;align-items:center;gap:3px}.logo i{display:block;width:5px;border-radius:5px;background:#e65b38;height:14px}.logo i:nth-child(2){height:30px}.logo i:nth-child(3){height:22px}button,input,textarea,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button,select{border:1px solid #c9cbc2;background:transparent;padding:10px 15px;border-radius:9px;font-size:14px;font-weight:600}button:hover,select:hover{background:#ebeade}button:disabled{opacity:.45;cursor:default}button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d86541;outline-offset:3px}.primary{background:#1c3934;color:white;border-color:#1c3934}.primary:hover{background:#31564f}.hero{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:42px 0 34px}h1{font:normal clamp(42px,5vw,71px)/1.03 Georgia;letter-spacing:-.055em;margin:0 0 14px}em{color:#b74325}p{margin:0;color:#535d57}small,.label{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:1.15px;text-transform:uppercase;color:#52605b}.wave{width:22%;height:90px;display:flex;align-items:center;justify-content:space-between}.wave i{width:2.1%;background:#df6240;border-radius:5px}.wave i:nth-child(n+18){background:#b4bcb0}.tools{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:16px}#export{margin-left:auto}.desk{display:grid;grid-template-columns:39% 1fr;background:#fffefa;border:1px solid #d5d6cc;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px #3c443709}aside{background:#eeeee5;border-right:1px solid #d5d6cc;padding:22px 14px}aside .row{padding:0 9px 15px}#list{max-height:510px;overflow:auto;padding:4px}.item{text-align:left;border:1px solid transparent;border-bottom-color:#d9dbd2;border-radius:0;width:100%;padding:14px;display:grid;gap:7px;font-weight:500;font-size:15px;overflow-wrap:anywhere}.item[aria-current=true]{background:#fffefa;border:1px solid #c6cbbf;border-radius:10px;box-shadow:inset 4px 0 #d95834}.meta{display:flex;align-items:center;gap:10px}.pill{font:600 12px/1.4 system-ui;padding:3px 8px;border-radius:5px;background:#e4e3ed;color:#494074}.leading{background:#ffe2d7;color:#922f16}.story{background:#d8ece0;color:#20593d}.forecast{background:#faebc9;color:#805607}.review{background:#e3e8e6;color:#364640}article{padding:30px 34px;min-width:0}h2{font:normal 31px/1.15 Georgia;letter-spacing:-.03em;margin:16px 0 10px}textarea,input{width:100%;background:white;padding:12px;border:1px solid #caccbf;border-radius:9px;display:block;resize:vertical;margin:8px 0 12px}#question{font:24px/1.26 Georgia;min-height:96px}.suggestion{margin:20px 0 18px;padding:18px;background:#edf3ec;border-radius:12px}.suggestion p{font:21px/1.35 Georgia;color:#193d36;margin:6px 0 13px}.suggestion button{background:#fff}footer{font-size:13px;color:#53605a;margin:24px auto 42px}dialog{border:1px solid #c3c8be;border-radius:15px;padding:26px;width:min(530px,94%);background:#fffefa;color:inherit}dialog::backdrop{background:#12241eb0}dialog p{margin:12px 0}#msg{color:#215744;font-weight:600;font-size:14px}details{margin-top:23px;border-top:1px solid #d6d7ca;padding:17px 0}details p{margin:12px 0;max-width:82ch;font-size:15px}a{color:#25534b}#raw{height:190px}#err{color:#922f16}#go{display:none}
+@media(max-width:740px){main,header,footer{padding:0 16px}header{height:68px}.wave{display:none}.hero{margin:25px 0}.desk{grid-template-columns:1fr}aside{padding:12px;border-right:none;border-bottom:1px solid #d5d6cc}aside .row{padding-bottom:4px}#list{display:flex;gap:6px;max-width:100%}aside{min-width:0}.item{min-width:77%;font-size:14px;padding:10px}.item>span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}article{padding:18px}#question{font-size:20px}button,select{padding:9px 10px}#export{margin:0}.brand{font-size:20px!important}.tools{gap:6px}h2{font-size:26px}header small{font-size:9px}#go{display:block}}
+</style></head>
+<body><header><strong class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Second Listen</strong><small>Interview coach</small></header>
+<main><div class="hero"><div><h1>Ask for a story,<br><em>not a yes.</em></h1><p>Check your customer interview questions for bias before the call.</p></div><div class="wave" aria-hidden="true"></div></div>
+<div class="tools"><button class="primary" id="paste">+ Add your questions</button><select id="sample" aria-label="Load an example interview"><option value="0">Sample · Checkout</option><option value="1">Sample · AI search</option><option value="2">Sample · Gaming</option><option value="custom" hidden>Your questions</option></select><button id="export">Download guide ↓</button></div>
+<div class="desk"><aside><div class="row"><small id="count"></small><span id="meter"></span></div><div id="list"></div></aside>
+<article><div class="row"><label class="label" for="question" id="position"></label><span id="tag"></span></div>
+<textarea id="question" rows="2" maxlength="500"></textarea>
+<div aria-live="polite"><h2 id="why"></h2><p id="reason"></p></div>
+<div class="suggestion"><small id="idea"></small><p id="rewrite"></p><button id="use">Use this question</button></div>
+<div class="row"><button id="undo">Restore original</button><button class="primary" id="next">Next question →</button></div></article></div>
+<div class="row"><p id="msg" role="status"></p></div>
+<details><summary>How does the model decide?</summary><p>A small Naive Bayes classifier learns word patterns from 43 synthetic questions in your browser. Rules flag stacked questions and obvious cues. When the evidence is weak, you’ll see “Review.” Suggested questions use templates and the activity you enter. Edit them to fit your interview.</p>
+<p>On 26 separate, hand-labeled examples the coach matched 24 labels. A simple opening-word rule matched 9. The coach deferred on “Did you love the design?” and “Will you try a premium plan?” This small English test set cannot establish accuracy on real calls. Even a question marked “Story” can contain an assumption.</p><button id="bench">Run the 26 checks</button><p id="results" role="status"></p></details>
+</main><footer><span>Built by Pooja Hegde · Runs locally · Nothing saved after refresh</span><a href="https://github.com/Poojaahegde/ai-product-lab/blob/master/second-listen.html">Inspect the code ↗</a></footer>
+<dialog id="dialog"><form id="form"><div class="row"><strong>Review an interview guide</strong><button type="button" id="close" aria-label="Close">✕</button></div><p>Use English and remove personal details. A new guide replaces the current one.</p><label for="topic">What activity are you researching?</label><input id="topic" placeholder="e.g. booking a train ticket" maxlength="100" required><label for="raw">One question per line · up to 30</label><textarea id="raw" required placeholder="Would you use a price alert?"></textarea><p id="err" role="alert"></p><button class="primary">Review questions →</button></form></dialog>
+<dialog id="preview"><h2>Your interview guide</h2><p id="summary" style="white-space:pre-wrap;overflow-wrap:anywhere"></p><div class="row"><button id="back">Keep editing</button><button class="primary" id="save">Download guide ↓</button></div></dialog><script>
+// Small, in-browser multinomial Naive Bayes model. All examples are synthetic.
+const examples = {
+  leading: [
+    "Don't you think the layout is better?", "Isn't this frustrating?", "Do you agree this would help?",
+    "How annoying was the delay?", "Wouldn't that save time?", "You like reminders, right?",
+    "How much easier is our new form?", "Why is setup so difficult?", "Was the report confusing?",
+    "Surely this makes billing faster?", "How frustrating is this process?", "Wouldn't it be helpful if we automated this?",
+    "Don't you love the new dashboard?", "This was too slow, wasn't it?", "Isn't the new tool easier to use?"
+  ],
+  forecast: [
+    "Would you buy this?", "How much would you pay for that?", "Would you use a mobile version?",
+    "If we built a calendar would you switch?", "Will you recommend us?", "Would your team want this?",
+    "Could you imagine using a chatbot?", "What would you do if the tool went away?",
+    "Would you consider upgrading?", "Imagine you had a new assistant. What would you ask?",
+    "Do you think you will use this?", "How often would you use it?", "If you could change anything what would it be?"
+  ],
+  story: [
+    "Walk me through the last time you sent a report.", "What did you do next?", "When did that happen?",
+    "Tell me about a recent trip.", "What happened after you clicked?", "Who else was involved?",
+    "What did you try first?", "Can you show me how you did it?", "What got in the way last week?",
+    "How did you decide?", "What was that like?", "Tell me about the most recent example.",
+    "How long did it take yesterday?", "What led you to that decision?", "Where were you when it happened?"
+  ]
+};
+const tokens = s => s.toLowerCase().replace(/’/g,"'").match(/[a-z]+(?:'[a-z]+)?/g)||[];
+function features(s) {
+  const w=tokens(s);
+  return [...w,...w.slice(1).map((v,i)=>w[i]+' '+v)];
+}
+const vocab=new Set(Object.values(examples).flat().flatMap(features));
+const models=Object.entries(examples).map(([label,rows])=>{
+  const counts=new Map(), all=rows.flatMap(features);
+  for(const f of all) counts.set(f,(counts.get(f)||0)+1);
+  return {label,weight:f=>Math.log((.5+(counts.get(f)||0))/(all.length+.5*vocab.size))};
+});
+function review(question){
+  const s=question.trim().replace(/’/g,"'");
+  const known=features(s).filter(f=>vocab.has(f));
+  const ranking=models.map(m=>({label:m.label,score:known.reduce((a,f)=>a+m.weight(f),0)})).sort((a,b)=>b.score-a.score);
+  const best=ranking[0];
+  const stacked=(s.match(/\?/g)||[]).length>1||/\b(?:and|also) (?:who|what|how|when|why|where|did|would|do|was|is)\b/i.test(s);
+  const cue=s.match(/\b(?:wouldn't|don't you think|isn't|don't you agree|how (?:much easier|frustrating|annoying)|do you agree|surely)\b|,\s*(?:right|correct|wasn't it)\?/i);
+  if(stacked) return 'stacked';
+  if(cue) return 'leading';
+  if(known.length<3||best.score-ranking[1].score<1.6) return 'review';
+  return best.label;
+}
+if(typeof module!=='undefined') module.exports={review,examples};
+const $=id=>document.getElementById(id);
+const samples=[
+ ['checking out online',"Wouldn’t saved cards make checkout easier?","How often would you use express checkout?","What did you try and how did it go?","What happened after you entered your address?"],
+ ['finding an answer at work',"Don't you think AI results are more useful?","Would you pay for verified sources?","Tell me about the last time you checked a source.","How did you decide what to trust?"],
+ ['finishing a difficult level',"How frustrating was the puzzle?","Would you use hints?","What did you try first?","Who helped you and what did they say?"]
+];
+const info={
+ leading:["Leading","You’re suggesting the answer.","A customer can agree just to be polite. Ask what happened before introducing your solution."],
+ forecast:["Hypothetical","A promise is easy to make.","Ask about a choice they already made. What did it cost them in time, money or effort?"],
+ stacked:["Stacked","Two answers could get tangled.","Ask one thing at a time. Save the second question until you’ve heard the first answer."],
+ story:["Story","There’s a real event to explore.","Give them time to reconstruct the moment. Listen for a decision or a workaround you can follow up on."],
+ review:["Review","I’m unsure about this one.","Check whether the person can answer with a specific example. The model may miss subtle bias."]
+};
+let topic,questions,original,index,dirty;
+function start([activity,...rows]){
+ topic=activity;questions=rows;original=rows.slice();index=0;dirty=false;$('msg').textContent='';render();
+}
+function tag(label){
+ const span=document.createElement('span');span.className='pill '+label;span.textContent=info[label][0];return span;
+}
+function render(editing=false){
+ $('list').replaceChildren();
+ let flagged=0;
+ questions.forEach((q,i)=>{
+  const label=review(q);if(label!=='story')flagged++;
+  const b=document.createElement('button'),meta=document.createElement('span'),copy=document.createElement('span');
+  meta.className='meta';meta.append(String(i+1).padStart(2,'0'),tag(label));copy.textContent=q||'Empty question';
+  b.className='item';b.setAttribute('aria-current',String(i===index));b.append(meta,copy);
+  b.onclick=()=>{index=i;render();$('question').focus({preventScroll:true})};$('list').append(b);
+ });
+ const list=$('list'),active=list.children[index];
+ list.scrollLeft=active.offsetLeft-list.firstElementChild.offsetLeft;
+ if(active.offsetTop-list.firstElementChild.offsetTop<list.scrollTop||active.offsetTop-list.firstElementChild.offsetTop+active.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=active.offsetTop-list.firstElementChild.offsetTop;
+ $('count').textContent=questions.length+' question'+(questions.length===1?'':'s');
+ $('meter').textContent=flagged+' to review';
+ const q=questions[index],label=review(q);
+ $('position').textContent='Question '+(index+1)+' / '+questions.length;
+ if(!editing)$('question').value=q;
+ $('tag').replaceChildren(tag(label));$('why').textContent=info[label][1];$('reason').textContent=info[label][2];
+ $('idea').textContent=label==='story'?'Optional follow-up':'Try this instead';
+ const ideas={leading:'Walk me through your most recent experience with '+topic+'.',forecast:'Tell me about the last time you considered a different way of '+topic+'.',review:'Tell me about a recent example of '+topic+'.',story:'What happened next?'};
+ $('rewrite').textContent=label==='stacked'?q.split(/\?|\s+and\s+|\s+also\s+/i)[0].trim()+'?':ideas[label];
+ $('undo').disabled=q===original[index];
+ $('use').hidden=label==='story';
+ $('next').textContent=index===questions.length-1?'Review guide →':'Next question →';
+ $('export').disabled=questions.some(q=>!q.trim());
+}
+$('question').oninput=e=>{questions[index]=e.target.value;dirty=true;$('msg').textContent='';render(true)};
+$('use').onclick=()=>{questions[index]=$('rewrite').textContent;dirty=true;render();$('question').focus();$('msg').textContent='Updated question '+(index+1)+'. Edit it to keep the details that matter.'};
+$('undo').onclick=()=>{questions[index]=original[index];render();$('msg').textContent='Original question restored.'};
+$('next').onclick=()=>{
+ if(index===questions.length-1){$('summary').textContent=questions.map((q,i)=>(i+1)+'. '+q+' ['+info[review(q)][0]+']').join('\n\n');$('save').disabled=$('export').disabled;$('preview').showModal();return}
+ index++;render();$('question').focus({preventScroll:true});$('msg').textContent='';
+};
+let selected='0';
+$('sample').onchange=e=>{if(dirty&&!confirm('Replace your edits with a sample guide?')){e.target.value=selected;return}selected=e.target.value;start(samples[selected])};
+$('paste').onclick=()=>{$('dialog').showModal()};
+$('close').onclick=()=>$('dialog').close();
+$('form').onsubmit=e=>{
+ e.preventDefault();
+ const rows=$('raw').value.split(/\n/).map(q=>q.trim()).filter(Boolean);
+ if(!$('topic').value.trim()||!rows.length||rows.length>30||rows.some(x=>x.length>500)){$('err').textContent='Enter an activity and 1–30 questions, up to 500 characters each.';return}
+ start([$('topic').value.trim(),...rows]);dirty=true;$('sample').value=selected='custom';$('dialog').close();$('err').textContent='';$('question').focus();
+};
+$('export').onclick=()=>{
+ const text=['Interview guide — '+topic,'',...questions.map((q,i)=>(i+1)+'. '+q.trim())].join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download='interview-guide.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+$('back').onclick=()=>$('preview').close();
+$('save').onclick=()=>$('export').click();
+for(let i=0;i<37;i++){const bar=document.createElement('i');bar.style.height=8+Math.round(76*Math.abs(Math.sin(i*.49)*Math.sin(i*.095)))+'%';document.querySelector('.wave').append(bar)}
+start(samples[0]);
+
+$('bench').onclick=()=>{
+const tests={
+ leading:["Isn't checkout too complicated?","The map was useful, right?","How frustrating was signing up?","Did you love the design?","Wouldn't a reminder fix that?","Do you agree our search is faster?"],
+ forecast:["Would you pay for priority delivery?","Would you use automatic refunds?","What would you do if prices rose?","Will you try a premium plan?","How much would you spend on a seat?","Could you imagine buying this online?"],
+ story:["Tell me about the last order you returned.","What did you do when the print failed?","How did you choose a school?","Walk me through your last grocery run.","Who did you ask for help?","What happened next?"],
+ stacked:["What did you try and how did it go?","Was it quick? Was it accurate?","Who ordered it and who paid?","How did you find it and what did it cost?"],
+ review:["Pricing?","Hmm","What about refunds?","Anything else?"]
+};
+let n=0,correct=0,baseline=0,accepted=0,wrongAccept=0;
+for(const [label,items] of Object.entries(tests))for(const item of items){
+ if(Object.values(examples).flat().includes(item))throw Error("Duplicate training item");
+ const guess=review(item);
+ const simple=/^would/i.test(item)?'forecast':/^isn't/i.test(item)?'leading':'story';
+ n++;correct+=guess===label;baseline+=simple===label;
+ if(guess==='story'){accepted++;wrongAccept+=label!=='story'}
+ if(guess!==label)console.log(item,label,'->',guess);
+}
+$('results').textContent='Coach '+correct+'/'+n+' · Baseline '+baseline+'/'+n+' · '+wrongAccept+' non-story questions labeled Story.';
+
+};</script></body></html>

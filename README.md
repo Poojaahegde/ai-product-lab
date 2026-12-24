@@ -1,5 +1,17 @@
 # AI Product Lab
 
+[Watch Playtest Lens](https://poojaahegde.github.io/ai-product-lab/playtest-lens.html) · [Try Last Seat](https://poojaahegde.github.io/ai-product-lab/last-seat.html) · [Review interview questions](https://poojaahegde.github.io/ai-product-lab/second-listen.html)
+
+I built three ways to check an AI suggestion before acting on it. Each demo works from this checkout. Run `python3 -m http.server 8000 --bind 127.0.0.1` in the repository root and open [the local index](http://127.0.0.1:8000/), or go straight to [Playtest Lens](http://127.0.0.1:8000/playtest-lens.html), [Last Seat](http://127.0.0.1:8000/last-seat.html) or [Second Listen](http://127.0.0.1:8000/second-listen.html).
+
+## Playtest Lens
+
+At six seconds, the player tries the same door twice. Compare the [session events](session.json) with the [saved inference](findings.json). The model saw event text and captions, not pixels. Jump to 21 seconds and ask whether the same intervention would help. This is one scripted clip. It cannot establish performance with real players.
+
+## Last Seat
+
+The [saved plans](plans.json) include a Friday booking that exceeds the budget once fees are included. The validator checks inventory, adjacency and total price before asking for confirmation. [Read the standalone implementation](last-seat.html). Nothing is charged.
+
 ## [Second Listen · Try the interview coach](https://poojaahegde.github.io/ai-product-lab/second-listen.html)
 
 Before a customer call, would your questions reveal what happened or invite agreement? Paste an English interview guide, inspect each flag, edit a suggestion and export a plain-text guide. Try the checkout, AI search and gaming samples.
@@ -10,15 +22,13 @@ The [standalone app and source](second-listen.html) works offline. Download it a
 
 **Evaluation.** Open “How does the model decide?” and run the 26 checks. The hybrid classifier matched 24 of 26 synthetic labels versus 9 for a simple opening-word rule. It deferred on two examples. This checks behavior on a small authored set, not real-world accuracy. The next test would use independently labeled interview guides and measure how often a biased question slips through as a story.
 
-## Playtest Lens and Last Seat
+Run `node evaluate.cjs` to inspect the two cases that went to review. [Classifier](model.js) · [Tests](evaluate.cjs) · [Interface](app.js). To regenerate the standalone coach from the template, run `python3 build.py`.
 
-Two local-first AI product demos by Pooja Hegde. Run `python3 -m http.server 8000` from this directory and open [/playtest-lens/](http://localhost:8000/playtest-lens/) or [/last-seat/](http://localhost:8000/last-seat/). No accounts or keys required.
+## Reproduce the recorded runs
 
-**Playtest Lens.** Watch an original 28-second staged game session, jump to four moments, compare each saved model finding with the caption and game events, and save your correction. Qwen read the events and captions. It did not watch the pixels. The second finding contradicts itself about confusion. Review that segment before accepting its interpretation. This single scripted test does not establish accuracy on real players.
+The root-level copies of [model inference](run_model.py), [rendering](render_clip.py) and [narration](render_audio.py) are for inspection. To run these scripts with their original relative paths, extract [the complete source](Playtest-Lens-and-Last-Seat.zip) and change into the extracted `ai-product-lab` folder first.
 
-**Last Seat.** Change fictional inventory and inspect the model's proposed tool call. Booking rules enforce availability, adjacency and the all-in price; only explicit confirmation creates a simulated reservation. In the recorded run Qwen chose Friday despite a fee raising its total to $130. Inspect the trace to see the validator offer Saturday for $118. Reservations last until the scenario changes or the page reloads.
 
-## Reproduce the model and video artifacts
 
 On Apple Silicon, install Python 3.12, then `pip install mlx-lm pillow imageio-ffmpeg`. Run `python scripts/render_clip.py` to render the original video, then run `python scripts/render_audio.py` on macOS to mix the Samantha narration, door sounds and switch chime into the MP4. Run `python scripts/run_model.py` for new local language-model inference; the first run downloads Qwen2.5-3B-Instruct 4-bit weights. Set `MODEL_PATH` to use an existing local snapshot. Scripts overwrite the bundled results. Model/library revisions may change observations and proposed actions.
 
